@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>Deals.Offers.Rewards.</title>
+<meta name="description" content="Sheek helps you discover coupons, offers, local savings, and marketplace opportunities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero-shell" id="top">
+<nav class="topbar wrap" aria-label="Main navigation">
+ <a class="brand" href="./">Sheek</a>
+ <form class="coupon-search" id="couponSearchForm" role="search"><span class="search-tag">◇</span><label class="sr-only" for="couponSearchInput">Search coupons</label><input id="couponSearchInput" type="search" placeholder="Search for coupons (e.g., Walmart, fashion, travel)"><button class="search-button" type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form>
+ <div class="header-actions"><button class="header-icon-cta coming-soon-trigger" type="button" data-coming-soon="The Sheek browser extension is coming soon." aria-label="Browser extension coming soon"><i class="fa-solid fa-mobile-screen-button"></i></button><button class="header-icon-cta coming-soon-trigger" type="button" data-coming-soon="The Sheek shopping cart is coming soon." aria-label="Shopping cart coming soon"><i class="fa-solid fa-cart-shopping"></i></button>
+ <div class="language-control"><button class="language-cta coming-soon-trigger" type="button" data-coming-soon="Marketplace features are coming soon." aria-label="Marketplace coming soon"><i class="fa-solid fa-globe"></i></button></div></div>
+</nav>
+<div class="category-row wrap" aria-label="Shop by category">
+ <button class="category-toggle" id="categoryToggle" type="button" aria-label="Categories"><span class="category-grid-icon"><i></i><i></i><i></i><i></i></span><span data-i18n="categories">Categories</span><b class="plus">+</b></button>
+ <a class="category-link" href="../pages/page.html?category=baby-kids" data-category="Baby & Kids"><i class="fa-solid fa-child-reaching category-icon"></i><span data-i18n="babyKids">Baby &amp; Kids</span></a>
+ <a class="category-link" href="../pages/page.html?category=beauty-health" data-category="Beauty & Health"><i class="fa-solid fa-spa category-icon"></i><span data-i18n="beautyHealth">Beauty &amp; Health</span></a>
+ <a class="category-link" href="../pages/page.html?category=electronics" data-category="Electronics"><i class="fa-solid fa-laptop category-icon"></i><span data-i18n="electronics">Electronics</span></a>
+ <a class="category-link" href="../pages/page.html?category=fashion" data-category="Fashion"><i class="fa-solid fa-shirt category-icon"></i><span data-i18n="fashion">Fashion</span></a>
+ <a class="category-link" href="../pages/page.html?category=travel" data-category="Travel"><i class="fa-solid fa-plane category-icon"></i><span data-i18n="travel">Travel</span></a>
+ <a class="category-link" href="../pages/page.html?category=dining" data-category="Dining"><i class="fa-solid fa-utensils category-icon"></i><span data-i18n="dining">Dining</span></a>
+ <a class="category-link" href="../pages/page.html?category=home-garden" data-category="Home & Garden"><i class="fa-solid fa-house category-icon"></i><span data-i18n="homeGarden">Home &amp; Garden</span></a>
+ <a class="category-link" href="../pages/page.html?category=pets" data-category="Pets"><i class="fa-solid fa-paw category-icon"></i><span data-i18n="pets">Pets</span></a>
+</div>
+<div class="category-drawer-overlay" id="categoryDrawerOverlay" hidden></div>
+<aside class="krispy-category-drawer" id="krispyCategoryDrawer" aria-label="Category menu" aria-hidden="true">
+ <div class="category-drawer-heading"><span><i class="fa-solid fa-border-all"></i> All Categories</span><button class="category-drawer-close" id="categoryDrawerClose" type="button" aria-label="Close categories"><i class="fa-solid fa-xmark"></i></button></div>
+ <nav class="category-drawer-list" aria-label="Deal categories">
+  <a class="sidebar-category-link" href="../pages/page.html?category=baby-kids"><i class="fa-solid fa-child-reaching"></i><span>Baby &amp; Kids</span></a>
+  <a class="sidebar-category-link" href="../pages/page.html?category=beauty-health"><i class="fa-solid fa-spa"></i><span>Beauty &amp; Health</span></a>
+  <a class="sidebar-category-link" href="../pages/page.html?category=electronics"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+  <a class="sidebar-category-link" href="../pages/page.html?category=fashion"><i class="fa-solid fa-shirt"></i><span>Fashion</span></a>
+  <a class="sidebar-category-link" href="../pages/page.html?category=travel"><i class="fa-solid fa-plane"></i><span>Travel</span></a>
+  <a class="sidebar-category-link" href="../pages/page.html?category=dining"><i class="fa-solid fa-utensils"></i><span>Dining</span></a>
+  <a class="sidebar-category-link" href="../pages/page.html?category=home-garden"><i class="fa-solid fa-house"></i><span>Home &amp; Garden</span></a>
+  <a class="sidebar-category-link" href="../pages/page.html?category=pets"><i class="fa-solid fa-paw"></i><span>Pets</span></a>
+ </nav>
+</aside>
+</header>
+<main id="primary">
+<section class="section wrap offers-section">
+ <div class="section-heading"><h2 data-i18n="popularOffers">🎯 Explore Popular Offers</h2><a href="#coupons">See All Offers <b>→</b></a></div>
+ <div class="offer-carousel"><button class="carousel-arrow prev" type="button" aria-label="Previous offers">‹</button><div class="offer-track" id="offerTrack">
+ <article class="offer-card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=88" alt="Fashion clothing and accessories"><div class="offer-overlay"><span>STYLE PICKS</span><h3>Fresh Looks<br>for Less</h3><p>Explore fashion offers</p></div></article>
+ <article class="offer-card"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=88" alt="Modern headphones and electronics"><div class="offer-overlay"><span>TECH FINDS</span><h3>Upgrade<br>Your Everyday</h3><p>Shop electronics deals</p></div></article>
+ <article class="offer-card"><img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=900&q=88" alt="Children toys"><div class="offer-overlay"><span>KIDS' FAVORITES</span><h3>Big Smiles<br>for Less</h3><p>Discover toy deals</p></div></article>
+ <article class="offer-card"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&q=88" alt="Beauty products"><div class="offer-overlay"><span>BEAUTY EDIT</span><h3>Feel-Good<br>Favorites</h3><p>Find beauty offers</p></div></article>
+ <article class="offer-card"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900&q=88" alt="Fragrance bottle"><div class="offer-overlay"><span>GROOMING PICKS</span><h3>Signature<br>Scents</h3><p>Explore fragrance deals</p></div></article>
+ </div><button class="carousel-arrow next" type="button" aria-label="Next offers">›</button></div><div class="carousel-dots" id="carouselDots"><span class="active"></span><span></span><span></span></div>
+</section>
+<section class="section wrap coupons-section" id="coupons"><div class="section-heading coupon-heading"><h2 data-i18n="trending">🔥 Hottest Trending Deals</h2></div>
+<div class="coupon-grid" id="couponGrid">
+<article class="coupon-card product-coupon-card" data-category="Fashion" data-search="nike sneakers shoes fashion apparel" data-code="NIKE25" data-merchant="Nike"><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=85" alt="Red athletic sneaker"><span class="discount-badge">25% Off</span></div><div class="product-card-body"><div class="product-merchant"><strong>Running Sneakers</strong></div><p>Save 25% on select sneakers</p><button class="code-button" type="button">Get Code</button></div></article>
+<article class="coupon-card product-coupon-card" data-category="Electronics" data-search="amazon electronics tech gadgets online" data-code="AMAZON40" data-merchant="Amazon"><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=800&q=85" alt="Online shopping parcels"><span class="discount-badge">Up to 40% Off</span></div><div class="product-card-body"><div class="product-merchant"><strong>Home Electronics</strong></div><p>Up to 40% off select electronics</p><button class="code-button" type="button">Get Code</button></div></article>
+<article class="coupon-card product-coupon-card" data-category="Home & Garden" data-search="walmart home essentials shopping bag" data-code="WALMART20" data-merchant="Walmart"><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?w=800&q=85" alt="Blue shopping tote"><span class="discount-badge">20% Off</span></div><div class="product-card-body"><div class="product-merchant"><strong>Home Essentials</strong></div><p>Save 20% on home essentials</p><button class="code-button" type="button">Get Code</button></div></article>
+<article class="coupon-card product-coupon-card" data-category="Home & Garden" data-search="target home decor household shopping" data-code="TARGET15" data-merchant="Target"><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=85" alt="Shopping basket and retail products"><span class="discount-badge">15% Off</span></div><div class="product-card-body"><div class="product-merchant"><strong>Home Décor</strong></div><p>15% off select home &amp; décor</p><button class="code-button" type="button">Get Code</button></div></article>
+</div><p class="scroll-hint" id="scrollHint">More local deals load as you scroll ↓</p><p class="empty-state" id="emptyState" hidden>No matching deals found. Try another search.</p></section>
+<section class="section wrap popular-gifts-section" id="popular-gifts"><div class="section-heading coupon-heading"><h2>🎁 Explore Popular Gifts</h2></div>
+<div class="coupon-grid" id="popularGiftsGrid">
+<article class="coupon-card product-coupon-card" data-category="Electronics" data-search="best buy laptop electronics accessories" data-code="BESTBUY30" data-merchant="Best Buy"><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=85" alt="Laptop computer"><span class="discount-badge">Up to 30% Off</span></div><div class="product-card-body"><div class="product-merchant"><strong>Laptop Computer</strong></div><p>Up to 30% off laptops &amp; accessories</p><button class="code-button" type="button">Get Code</button></div></article>
+<article class="coupon-card product-coupon-card" data-category="Electronics" data-search="ebay camera collectibles electronics marketplace" data-code="EBAY10" data-merchant="eBay"><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=85" alt="Digital camera"><span class="discount-badge">10% Off</span></div><div class="product-card-body"><div class="product-merchant"><strong>Digital Camera</strong></div><p>Save 10% on select collectibles</p><button class="code-button" type="button">Get Code</button></div></article>
+<article class="coupon-card product-coupon-card" data-category="Beauty & Health" data-search="sephora beauty skincare cosmetics" data-code="SEPHORA20" data-merchant="Sephora"><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=85" alt="Beauty and skincare products"><span class="discount-badge">20% Off</span></div><div class="product-card-body"><div class="product-merchant"><strong>Makeup Set</strong></div><p>20% off beauty &amp; skincare</p><button class="code-button" type="button">Get Code</button></div></article>
+<article class="coupon-card product-coupon-card" data-category="Home & Garden" data-search="home depot tools hardware home improvement" data-code="HOMEDEPOT15" data-merchant="Home Depot"><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=800&q=85" alt="Home improvement tools"><span class="discount-badge">15% Off</span></div><div class="product-card-body"><div class="product-merchant"><strong>Tool Set</strong></div><p>15% off select tools &amp; hardware</p><button class="code-button" type="button">Get Code</button></div></article>
+</div></section>
+<section class="app-promo wrap" id="app"><div class="app-copy"><h2 data-i18n="getApp">Get the Sheek App</h2><p>All your local deals, coupons, price comparisons<br class="desktop-only"> and savings — in one place.</p><h3 data-i18n="firstToKnow">Be the First to Know!</h3><p class="subscribe-copy">Subscribe for app updates, launch news,<br class="desktop-only"> exclusive deals and early access.</p>
+<form class="subscribe-form" id="subscribeForm"><label class="sr-only" for="emailInput">Email address</label><span><i class="fa-regular fa-envelope"></i></span><input id="emailInput" type="email" placeholder="Enter your email address" required><button type="submit">Subscribe</button></form><p class="form-message" id="formMessage" role="status"></p></div>
+<div class="phone-showcase" aria-label="Sheek app previews"><div class="phone phone-one"><div class="phone-notch"></div><b class="mini-brand">Sheek</b><h4>Marketplace</h4><div class="mini-tiles"><span><i class="fa-solid fa-gavel"></i><small>Auctions</small></span><span><i class="fa-solid fa-tags"></i><small>Offers</small></span><span><i class="fa-solid fa-bag-shopping"></i><small>Buy</small></span><span><i class="fa-solid fa-store"></i><small>Sell</small></span></div></div><div class="phone phone-two"><div class="phone-notch"></div><h4>Compare Prices</h4><div class="product-art"><i class="fa-solid fa-headphones"></i></div><p>Walmart <b>$37.99</b></p><p>Target <b>$42.99</b></p><p>Amazon <b>$37.50</b></p></div></div></section>
+<section class="entertainment-section wrap" id="entertainment"><div class="entertainment-heading"><div class="popcorn">🍿</div><div><h2 data-i18n="entertainment">Discover Fun and Entertainment</h2><p>with promo and discount offers from AMC, Regal, GameStop and more.</p></div><a href="#coupons">See All Offers <b>→</b></a></div><div class="entertainment-grid">
+<a class="entertainment-card amc-card" href="#coupons"><span class="ent-brand amc-brand">amc <small>Theatres</small></span><strong>$5 Off</strong><span>Any Movie Ticket</span><b class="round-arrow">→</b></a>
+<a class="entertainment-card regal-card" href="#coupons"><span class="ent-brand regal-brand">Ⓡ REGAL</span><strong>$5 Off</strong><span>Movie Tickets</span><b class="round-arrow">→</b></a>
+<a class="entertainment-card gamestop-card" href="#coupons"><span class="ent-brand game-brand">GameStop</span><strong>10% Off</strong><span>Select Games</span><b class="round-arrow">→</b></a>
+<a class="entertainment-card more-card" href="#coupons"><span class="ent-brand more-brand"><i class="fa-solid fa-gift"></i> &amp; More!</span><strong>More Deals</strong><span>&amp; Discounts</span><b class="round-arrow">→</b></a>
+</div></section>
+<section class="travel-promo wrap" id="travel"><div class="travel-content"><div class="travel-title-row"><i class="fa-solid fa-plane"></i><h2>Travel Savings</h2></div><p>Save on theme parks, hotels, flights<br class="desktop-only"> and vacation packages — including<br class="desktop-only"> Disney World® and more!</p><a class="travel-button" href="#coupons">View Offers <i class="fa-solid fa-arrow-right"></i></a></div><div class="travel-brand">MAGICAL<br><span>GETAWAYS</span></div></section>
+<section class="section wrap blog-section" id="blog"><div class="section-heading"><div><h2 data-i18n="blog">From the Sheek Blog</h2><p class="section-subtitle">Money-saving tips and family-friendly ideas.</p></div><a href="../terms-of-use/">View All Articles <b>→</b></a></div>
+<div class="blog-grid">
+ <a class="blog-card" href="../pages/page.html?category=travel"><img src="assets/images/krispy-travel-fleet.jpg" alt="A selection of black luxury vehicles ready for travel"><div><h3>Experience Comfort &amp; Luxury</h3><small>◷ Travel <b>→</b></small></div></a>
+ <a class="blog-card" href="../pages/page.html?category=pets"><img src="assets/images/krispy-pets-accessories.jpg" alt="A dog peeking out of a simple tote bag"><div><h3>Accessories You’ll Love</h3><small>◷ Pets <b>→</b></small></div></a>
+ <a class="blog-card" href="../pages/page.html?category=dining"><img src="assets/images/krispy-dining-rewards.jpg" alt="Restaurant server holding a serving tray"><div><h3>Rewards for Spending</h3><small>◷ Dining <b>→</b></small></div></a>
+</div></section><section class="section wrap faq-section" id="faq" aria-labelledby="faq-title">
+ <h2 id="faq-title">Frequently Asked Questions</h2>
+ <div class="faq-list">
+  <details class="faq-item"><summary>How does Sheek help me save money?</summary><p>Sheek brings coupons, promotional offers, local deals, and price-comparison information together so you can discover savings before you shop. Offer details and availability can vary by merchant.</p></details>
+  <details class="faq-item"><summary>How do I find deals in a specific category?</summary><p>Choose a category from the navigation or the Categories menu. On category pages, use the filters to narrow offers by offer type, discount amount, store or brand, and availability. Select “Clear all filters” to reset your choices.</p></details>
+  <details class="faq-item"><summary>What is the Sheek Marketplace?</summary><p>The Marketplace is the area for community listings. It is designed to organize items and listings into auctions, offers, buying, and selling. Listing and transaction features will depend on the marketplace tools enabled on the site.</p></details>
+  <details class="faq-item"><summary>Can I buy or sell items on Sheek?</summary><p>Sheek is being developed to support peer-to-peer buying and selling. Before completing a transaction, review the listing details, seller information, payment method, and any applicable shipping or pickup terms.</p></details>
+  <details class="faq-item"><summary>How do coupon codes and online offers work?</summary><p>Open an offer and follow its instructions. If a coupon code is provided, copy it and enter it at the merchant’s checkout. Some offers apply automatically or require an in-store visit; always check the offer terms.</p></details>
+  <details class="faq-item"><summary>Are the deals and prices guaranteed?</summary><p>No. Merchants may change prices, coupon terms, inventory, and expiration dates at any time. Confirm the final price and offer conditions with the merchant before purchasing.</p></details>
+ </div>
+</section></main>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
