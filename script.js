@@ -4,9 +4,6 @@
  function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
  $('#year').textContent=new Date().getFullYear();
 
- const catBtn=$('#categoryToggle'),extra=$('#extraCategories');
- catBtn.addEventListener('click',()=>{const open=catBtn.getAttribute('aria-expanded')==='true';catBtn.setAttribute('aria-expanded',String(!open));extra.hidden=open;$('.plus',catBtn).textContent=open?'+':'−'});
-
  const cards=$$('#couponGrid .coupon-card'),input=$('#couponSearchInput'),empty=$('#emptyState');
  function filter(q){let count=0;const term=q.trim().toLowerCase();cards.forEach(c=>{const hay=`${c.dataset.search} ${c.dataset.category} ${c.textContent}`.toLowerCase();c.hidden=!!term&&!hay.includes(term);if(!c.hidden)count++});empty.hidden=count!==0}
  $('#couponSearchForm').addEventListener('submit',e=>{e.preventDefault();filter(input.value);$('#coupons').scrollIntoView({behavior:'smooth'})});
@@ -28,10 +25,26 @@
  fr:{label:'Français',categories:'Catégories',babyKids:'Bébés et enfants',beautyHealth:'Beauté et santé',electronics:'Électronique',fashion:'Mode',travel:'Voyage',dining:'Restaurants',homeGarden:'Maison et jardin',pets:'Animaux',heroCopy:'Trouvez des coupons et économisez — dans une seule application.',popularOffers:'🎯 Offres populaires',trending:'🔥 Offres tendance',getApp:'Téléchargez Krispy',firstToKnow:'Soyez les premiers informés !',entertainment:'Découvrez le divertissement',blog:'Le blog Krispy',placeholder:'Rechercher des coupons (mode, voyage...)'},
  pt:{label:'Português',categories:'Categorias',babyKids:'Bebês e crianças',beautyHealth:'Beleza e saúde',electronics:'Eletrônicos',fashion:'Moda',travel:'Viagem',dining:'Restaurantes',homeGarden:'Casa e jardim',pets:'Animais',heroCopy:'Encontre cupons, ofertas e economize — tudo em um app.',popularOffers:'🎯 Explore ofertas populares',trending:'🔥 Ofertas em alta',getApp:'Baixe o app Krispy',firstToKnow:'Saiba antes de todo mundo!',entertainment:'Descubra diversão e entretenimento',blog:'Do blog Krispy',placeholder:'Buscar cupons (moda, viagem...)'}
  };
- const langBtn=$('#languageToggle'),menu=$('#languageMenu');
- langBtn.addEventListener('click',()=>{const open=langBtn.getAttribute('aria-expanded')==='true';langBtn.setAttribute('aria-expanded',String(!open));menu.hidden=open});
- $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const t=translations[b.dataset.lang];document.documentElement.lang=b.dataset.lang;$$('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t[key])el.textContent=t[key]});input.placeholder=t.placeholder;$('#languageCurrent').textContent=t.label;menu.hidden=true;langBtn.setAttribute('aria-expanded','false')}));
- document.addEventListener('click',e=>{if(!e.target.closest('.language-control')){menu.hidden=true;langBtn.setAttribute('aria-expanded','false')}});
-
+ 
  $('#subscribeForm').addEventListener('submit',e=>{e.preventDefault();const email=$('#emailInput').value.trim();if(!email)return;$('#formMessage').textContent='Thanks! You’re on the Krispy updates list.';e.currentTarget.reset()});
+
+ // Sheek header notices and mobile category drawer.
+ $('.coming-soon-trigger').forEach(button=>button.addEventListener('click',()=>{
+   notify(button.dataset.comingSoon||'This feature is coming soon.');
+ }));
+ const drawer=$('#krispyCategoryDrawer'),drawerToggle=$('#categoryMenuToggle'),drawerClose=$('#categoryDrawerClose'),drawerOverlay=$('#categoryDrawerOverlay');
+ const mobileDrawerQuery=window.matchMedia('(max-width: 767px)');
+ function setDrawer(open){
+  if(!drawer||!drawerToggle||!drawerOverlay||!mobileDrawerQuery.matches)return;
+  drawer.classList.toggle('is-open',open);drawerOverlay.classList.toggle('is-visible',open);drawerOverlay.hidden=!open;
+  drawer.setAttribute('aria-hidden',String(!open));drawerToggle.setAttribute('aria-expanded',String(open));
+  document.body.classList.toggle('sheek-drawer-open',open);
+ }
+ drawerToggle?.addEventListener('click',()=>{if(mobileDrawerQuery.matches)setDrawer(!drawer.classList.contains('is-open'))});
+ drawerClose?.addEventListener('click',()=>setDrawer(false));
+ drawerOverlay?.addEventListener('click',()=>setDrawer(false));
+ drawer?.querySelectorAll('.sidebar-category-link').forEach(a=>a.addEventListener('click',()=>setDrawer(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
+ mobileDrawerQuery.addEventListener?.('change',()=>setDrawer(false));
+
 })();
