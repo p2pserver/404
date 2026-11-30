@@ -57,3 +57,19 @@ body.sheek-drawer-open{overflow:hidden}
  .category-row .category-toggle .plus{color:#9b2cff;font-size:25px}
  .krispy-category-drawer,.category-drawer-overlay{display:block!important}
 }
+
+/* Sheek homepage compact product-card rows */
+.sheek-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sheek-product-card{display:flex;align-items:center;gap:12px;min-height:132px;padding:12px 14px;border:1px solid #e6e8eb;border-radius:17px;box-shadow:0 4px 14px rgba(16,24,40,.11);background:#fff}
+.sheek-product-card .product-image-wrap{position:relative;flex:0 0 42%;height:106px;border-radius:14px;overflow:hidden}
+.sheek-product-card .product-image-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.sheek-product-card .discount-badge{position:absolute;left:8px;bottom:7px;background:#f2d7ff;color:#26004e;padding:4px 9px;border-radius:18px;font-size:11px;font-weight:800}
+.sheek-product-card .product-card-body{min-width:0;flex:1}
+.sheek-product-card .product-card-body strong{font-size:15px;color:#100d35}
+.sheek-product-card .product-card-body p{font-size:12px;line-height:1.3;margin:5px 0 8px;color:#192044}
+.sheek-product-card .code-button{display:inline-block;background:#050505!important;color:#fff!important;border:0!important;border-radius:0!important;padding:8px 20px;font-size:12px;font-weight:800;min-height:0}
+@media(max-width:900px){.sheek-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sheek-product-card{gap:9px;padding:9px;min-height:108px}.sheek-product-card .product-image-wrap{height:84px;flex-basis:38%}.sheek-product-card .product-card-body strong{font-size:12px}.sheek-product-card .product-card-body p{font-size:10px}.sheek-product-card .code-button{font-size:10px;padding:6px 12px}}
+/* Style header controls consistently when rendered as buttons. */
+.header-actions button{border:0}
+.header-actions .language-cta{min-width:44px;justify-content:center}
